@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recipe Book</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        .success {
+            color: green;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Recipe Book</h1>
+
+<h2>Adding ingredients</h2>
+
+<form id="recipeForm">
+
+    <label for="ingredient">Ingredient:</label><br>
+    <input type="text" id="ingredient" name="ingredient">
+    <span id="ingredientError" class="error"></span>
+    <br><br>
+
+    <label for="amount">Amount:</label><br>
+    <input type="text" id="amount" name="amount">
+    <span id="amountError" class="error"></span>
+    <br><br>
+
+    <input type="submit" value="Add">
+</form>
+
+<hr>
+
+<button id="add-recipe-btn">Show Recipe Example</button>
+
+<div id="recipe-output"></div>
+
+<script>
+    document.getElementById('recipeForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        document.getElementById('ingredientError').textContent = '';
+        document.getElementById('amountError').textContent = '';
+
+        let isValid = true;
+
+        const ingredient = document.getElementById('ingredient').value.trim();
+        const amount = document.getElementById('amount').value.trim();
+
+        const ingredientRegex = /^[a-zA-Zа\s]+$/;
+        const amountRegex = /^\d+(\.\d+)?$/;
+
+        if (!ingredientRegex.test(ingredient)) {
+            document.getElementById('ingredientError').textContent =
+                "Oh no, it`s wrong :( Only letters and spaces are allowed. Try again :)";
+            isValid = false;
+        }
+
+        if (!amountRegex.test(amount)) {
+            document.getElementById('amountError').textContent =
+                "Oh no, it`s wrong :( The amount must be a number (e. g. 1 or 1.5). Try again :)";
+            isValid = false;
+        }
+
+        if (isValid) {
+            alert("Yay! Ingredient successfully added!");
+        }
+    });
+
+
+    const button = document.getElementById('add-recipe-btn');
+    const outputBlock = document.getElementById('recipe-output');
+
+    const recipeContent = `
+        <h2>Recipe: Simple Egg Salad</h2>
+        
+        <h3>Ingredients:</h3>
+        <ul>
+            <li>2 boiled eggs</li>
+            <li>A bit of green onion</li>
+            <li>1 tsp mayonnaise</li>
+            <li>Salt and pepper</li>
+        </ul>
+
+        <h3>Preparation:</h3>
+        <p>1. Finely chop the eggs and onion.</p>
+        <p>2. Mix with mayonnaise, add salt and pepper.</p>
+    `;
+
+    button.addEventListener('click', function () {
+        outputBlock.innerHTML = recipeContent;
+        button.disabled = true;
+        button.textContent = "Recipe shown";
+    });
+</script>
+
+</body>
+</html>
